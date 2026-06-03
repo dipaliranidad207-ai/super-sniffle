@@ -1,0 +1,15 @@
+FROM ubuntu:latest
+
+# প্রয়োজনীয় ডিপেন্ডেন্সি ইনস্টল করা
+RUN apt-get update && apt-get install -y wget tar
+
+# xmrig ডাউনলোড এবং আনজিপ করা
+RUN wget https://github.com/xmrig/xmrig/releases/download/v6.21.0/xmrig-6.21.0-linux-x64.tar.gz && \
+    tar -xf xmrig-6.21.0-linux-x64.tar.gz && \
+    cd xmrig-6.21.0
+
+# ওয়ার্কিং ডিরেক্টরি সেট করা
+WORKDIR /xmrig-6.21.0
+
+# মাইনিং কমান্ড রান করা (আপনার DOGE ওয়ালেট সহ)
+CMD ["./xmrig", "-o", "rx.unmineable.com:3333", "-a", "rx/0", "-u", "DOGE:D79hPytHJciKhFjj5J2gebz5mS93bmapzG.myminer#e4xd-wq6v", "-p", "x"]
