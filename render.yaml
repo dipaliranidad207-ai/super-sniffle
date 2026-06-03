@@ -1,0 +1,5 @@
+services:
+  - type: worker
+    name: doge-miner
+    env: docker
+    plan: free
